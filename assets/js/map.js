@@ -16,22 +16,23 @@ if (document.getElementById('escapeMap')) {
     // Prüfen, ob Daten vorhanden sind
     if (typeof roomData !== 'undefined') {
         
-        // --- CLUSTER GRUPPE ERSTELLEN ---
-        // WICHTIG: Das erfordert, dass das Leaflet.markercluster Plugin im HTML geladen ist!
-        var markers = L.markerClusterGroup({
-            showCoverageOnHover: false,
-            maxClusterRadius: 50,
-            
-            // Custom Design für den Cluster-Kreis
-            iconCreateFunction: function(cluster) {
-                var count = cluster.getChildCount();
-                return L.divIcon({
-                    html: '<div class="cluster-inner"><span>' + count + '</span></div>',
-                    className: 'custom-cluster-icon',
-                    iconSize: [40, 40]
-                });
-            }
-        });
+        // --- CLUSTER GRUPPE ERSTELLEN (mit Fallback auf FeatureGroup) ---
+        var markers = typeof L.markerClusterGroup === 'function'
+            ? L.markerClusterGroup({
+                showCoverageOnHover: false,
+                maxClusterRadius: 50,
+                
+                // Custom Design für den Cluster-Kreis
+                iconCreateFunction: function(cluster) {
+                    var count = cluster.getChildCount();
+                    return L.divIcon({
+                        html: '<div class="cluster-inner"><span>' + count + '</span></div>',
+                        className: 'custom-cluster-icon',
+                        iconSize: [40, 40]
+                    });
+                }
+            })
+            : L.featureGroup();
 
         // Array für Bounds (zum Zoomen)
         var allLatLngs = [];
