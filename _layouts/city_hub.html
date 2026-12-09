@@ -54,6 +54,8 @@ layout: default
                         
                         {% if review.closed %}
                             <div class="pending-overlay"><span style="background:#d32f2f; color:#fff; padding:4px;">GESCHLOSSEN</span></div>
+                        {% elsif review.planned %}
+                            <div class="pending-overlay"><span class="planned-stamp">EINSATZ GEPLANT</span></div>
                         {% elsif review.pending %}
                             <div class="pending-overlay"><span class="pending-stamp">ERMITTLUNG LÄUFT</span></div>
                         {% else %}
